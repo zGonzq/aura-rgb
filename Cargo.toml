@@ -1,0 +1,36 @@
+[package]
+name = "aura"
+version = "0.2.0"
+edition = "2021"
+license = "GPL-2.0-only"
+
+# Compilar con la toolchain gnu y WinLibs (as.exe + dlltool) en el PATH:
+# windows-sys 0.61 enlaza con raw-dylib y en gnu necesita esas dos herramientas.
+[dependencies]
+hidapi = { version = "2.6", default-features = false, features = ["windows-native"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "bmp", "gif"] }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
+tray-icon = "0.28"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_Registry",
+    "Win32_System_Services",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+    "Win32_UI_Shell",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
